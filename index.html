@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deni Desouxa</title>
+  <style>
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(135deg,#ffb6c1,#ff69b4,#d87093);
+      display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+      height:100vh;overflow:hidden;
+    }
+    h1{
+      margin:20px 0;padding:10px 20px;font-size:1.8rem;color:#000;
+      background:rgba(255,255,255,.4);border-radius:15px;backdrop-filter:blur(10px);
+      box-shadow:0 4px 10px rgba(0,0,0,.2);
+    }
+    .player{
+      position:relative;width:90%;max-width:400px;aspect-ratio:16/9;border-radius:20px;
+      overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.4);cursor:pointer;transition:transform .3s ease;
+    }
+    .player:hover{transform:scale(1.05);}
+    .player img{width:100%;height:100%;object-fit:cover;display:block;}
+    .play-btn{
+      position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      width:70px;height:70px;background:rgba(0,0,0,.6);border-radius:50%;
+      display:flex;align-items:center;justify-content:center;animation:pulse 1.5s infinite;
+    }
+    .play-btn::before{
+      content:"";width:0;height:0;border-left:25px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;
+    }
+    @keyframes pulse{
+      0%{transform:translate(-50%,-50%) scale(1);}
+      50%{transform:translate(-50%,-50%) scale(1.1);}
+      100%{transform:translate(-50%,-50%) scale(1);}
+    }
+    .floating-btn{
+      position:fixed;bottom:20px;right:20px;width:50px;height:50px;border-radius:50%;
+      background-color:pink;border:2px solid #000;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4);transition:.3s;
+    }
+    .floating-btn:hover{box-shadow:0 0 15px 5px rgba(0,0,0,.6);transform:scale(1.1);}
+  </style>
+</head>
+<body>
+  <h1>DENI DESOUXA 🩵</h1>
+
+  <!-- Video Player -->
+  <div class="player" data-link="https://newsabouttheusa.blogspot.com/2025/08/levante-vs-barcelona-2025-full-match.html">
+    <img src="link.jpg" alt="Video Thumbnail" />
+    <div class="play-btn"></div>
+  </div>
+
+  <!-- Floating Button -->
+  <button class="floating-btn" title="Change Link"></button>
+
+  <script>
+    // Play पर क्लिक -> लिंक खुले
+    document.querySelector(".player").addEventListener("click", function () {
+      const link = this.getAttribute("data-link");
+      window.open(link, "_blank");
+    });
+
+    // छोटे बटन से लिंक बदलें
+    document.querySelector(".floating-btn").addEventListener("click", function () {
+      const current = document.querySelector(".player").getAttribute("data-link");
+      const newLink = prompt("Enter new link:", current);
+      if (newLink) {
+        document.querySelector(".player").setAttribute("data-link", newLink.trim());
+        alert("Link updated!");
+      }
+    });
+  </script>
+
+  <!-- Social Bar Ad Script -->
+  <script type='text/javascript' src='//pl27491425.profitableratecpm.com/cf/92/22/cf9222bdfd7b906f6812fa6bded24e36.js'></script>
+</body>
+</html>
